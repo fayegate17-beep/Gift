@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Myint Nge Lay</title>
+    <style>
+        body { background-color: #ffeef8; font-family: 'Arial', sans-serif; overflow: hidden; text-align: center; }
+        
+        /* Camera Flash Effect */
+        #flash { position: fixed; top:0; left:0; width:100%; height:100%; background:white; opacity:0; pointer-events:none; z-index: 100; }
+        .flash-active { animation: flashAnim 0.5s ease-out; }
+        @keyframes flashAnim { 0% {opacity: 1;} 100% {opacity: 0;} }
+
+        /* Character Styles */
+        .character { width: 150px; position: absolute; display: none; }
+        #zootopia { top: 20%; left: 50%; transform: translateX(-50%); }
+        #bubu-dudu { bottom: 10%; width: 300px; left: 50%; transform: translateX(-50%); }
+
+        /* Text Styles */
+        #anniversary-text { 
+            display: none; font-size: 24px; color: #d63384; margin-top: 50px; 
+            font-weight: bold; padding: 20px; animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <div id="flash"></div>
+
+    <div id="zootopia" class="character">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjEx.../giphy.gif" width="100%">
+        <p>Smile! 📸</p>
+    </div>
+
+    <div id="anniversary-text">
+        Happy 2 year & 4 months Anniversary par Myint Nge Lay 💖
+    </div>
+
+    <div id="bubu-dudu" class="character">
+        <img src="YOUR_BUBU_DUDU_IMAGE_URL" width="100%">
+        <div style="background: white; border: 2px dashed #ff99cc; padding: 10px; font-size: 20px;">
+            Love you so much Myint Nge
+        </div>
+    </div>
+
+    <script>
+        // Sequence Timing
+        window.onload = () => {
+            const zootopia = document.getElementById('zootopia');
+            const flash = document.getElementById('flash');
+            const text = document.getElementById('anniversary-text');
+            const bubu = document.getElementById('bubu-dudu');
+
+            // 1. Show Zootopia Character
+            zootopia.style.display = 'block';
+
+            // 2. Trigger Flash after 2 seconds
+            setTimeout(() => {
+                flash.classList.add('flash-active');
+                // 3. Show Anniversary Text
+                text.style.display = 'block';
+            }, 2000);
+
+            // 4. Show Bubu and Dudu after 4 seconds
+            setTimeout(() => {
+                bubu.style.display = 'block';
+            }, 4500);
+        };
+    </script>
+</body>
+</html>
